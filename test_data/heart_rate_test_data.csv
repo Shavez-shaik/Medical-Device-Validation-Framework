@@ -1,0 +1,8 @@
+heart_rate,expected_result
+40,False
+60,True
+80,True
+100,True
+110,False
+120,False
+150,False

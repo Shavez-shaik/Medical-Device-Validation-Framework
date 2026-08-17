@@ -1,0 +1,5 @@
+battery,expected_result
+19,False
+20,True
+50,True
+100,True

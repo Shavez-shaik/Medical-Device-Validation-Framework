@@ -216,3 +216,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Reports
+reports/
+# Logs
+logs/
+
+# Medical Device db
+database/medical_device.db
+
+
+

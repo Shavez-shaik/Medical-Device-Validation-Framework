@@ -1,0 +1,23 @@
+Requirement_ID,Requirement_Category,Requirement_Title,Requirement_Description,Priority,Verification_Method
+REQ-HR-001,Physiological Parameter,Heart Rate Range,"The system shall identify heart rate values between 60 and 100 BPM as valid.",High,Automated Test
+REQ-HR-002,Physiological Parameter,Abnormal Heart Rate,"The system shall identify heart rate values below 60 BPM or above 100 BPM as abnormal.",High,Automated Test
+REQ-SPO2-001,Physiological Parameter,SpO2 Range,"The system shall identify SpO2 values between 95 and 100 percent as valid.",High,Automated Test
+REQ-SPO2-002,Physiological Parameter,Abnormal SpO2,"The system shall identify SpO2 values below 95 percent as abnormal.",High,Automated Test
+REQ-TEMP-001,Physiological Parameter,Temperature Range,"The system shall identify body temperature values between 36.0 and 37.5 degrees Celsius as valid.",High,Automated Test
+REQ-TEMP-002,Physiological Parameter,Abnormal Temperature,"The system shall identify temperature values below 36.0 or above 37.5 degrees Celsius as abnormal.",High,Automated Test
+REQ-BAT-001,Device Parameter,Battery Range,"The system shall identify battery levels between 20 and 100 percent as valid.",Medium,Automated Test
+REQ-BAT-002,Device Parameter,Low Battery,"The system shall identify battery levels below 20 percent as abnormal.",Medium,Automated Test
+REQ-PKT-001,Device Communication,Raw Packet Generation,"The system shall generate a raw device packet containing device ID, heart rate, SpO2, temperature, battery, and status.",High,Automated Test
+REQ-PKT-002,Packet Processing,Packet Parsing,"The system shall parse a valid raw device packet into structured physiological and device data.",High,Automated Test
+REQ-PKT-003,Packet Processing,Data Type Conversion,"The system shall convert numerical packet values into the appropriate integer or floating-point data types.",Medium,Automated Test
+REQ-ALM-001,Alarm Management,Abnormal Reading Detection,"The system shall detect abnormal physiological readings.",Critical,Automated Test
+REQ-ALM-002,Alarm Management,Alarm State,"The system shall transition the device to ALARM state when an abnormal physiological condition is detected.",Critical,Automated Test
+REQ-ALM-003,Alarm Management,Alarm Event Persistence,"The system shall store detected alarm events in the alarm_events database table.",Critical,Automated Test
+REQ-ALM-004,Alarm Management,Alarm Logging,"The system shall generate an application log entry when an alarm is triggered.",High,Log Verification
+REQ-DB-001,Data Persistence,Device Reading Persistence,"The system shall store valid device readings in the device_readings database table.",High,Automated Test
+REQ-DB-002,Data Persistence,Reading Data Integrity,"The system shall persist device reading values without changing the recorded physiological or device data.",High,Database Verification
+REQ-LOG-001,Logging,Device State Logging,"The system shall log important device state transitions.",Medium,Log Verification
+REQ-LOG-002,Logging,Reading Logging,"The system shall log normal and abnormal device reading events.",Medium,Log Verification
+REQ-DEV-001,Device Behavior,Device Power On,"The system shall transition from OFF to READY when the device is powered on.",High,Automated Test
+REQ-DEV-002,Device Behavior,Start Monitoring,"The system shall transition from READY to MONITORING when monitoring is started.",High,Automated Test
+REQ-DEV-003,Device Behavior,Device Power Off,"The system shall transition to OFF when the device is powered off.",Medium,Automated Test

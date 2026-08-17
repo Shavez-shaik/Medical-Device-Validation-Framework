@@ -1,0 +1,6 @@
+temperature,expected_result
+35.9,False
+36.0,True
+36.5,True
+37.5,True
+37.6,False
