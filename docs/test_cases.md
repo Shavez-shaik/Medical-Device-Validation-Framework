@@ -678,7 +678,8 @@ The number of documented test cases may differ from the number of automated Pyte
 | TC-REG-001 | Automated | HTML Test Report |
 
 # 18. Review and Approval
-Role	Name	Status
-QA / Validation Engineer	Project Author	Draft
-Reviewer	TBD	Pending
-Approver	TBD	Pending
+| Role | Name | Status |
+|---|---|---|
+| QA / Validation Engineer | Project Author | Draft |
+| Reviewer | TBD | Pending |
+| Approver | TBD | Pending |
