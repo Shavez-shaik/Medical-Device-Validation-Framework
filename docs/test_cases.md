@@ -644,37 +644,38 @@ Total Documented Test Cases	30
 The number of documented test cases may differ from the number of automated Pytest test functions because parameterized tests can execute multiple test cases from a single test function.
 
 # 17. Test Execution Status
-Test Case ID	Execution Status	Evidence
-TC-HR-001	Automated	Pytest
-TC-HR-002	Automated	Pytest
-TC-HR-003	Automated	Pytest
-TC-HR-004	Automated	Pytest
-TC-SPO2-001	Automated	Pytest
-TC-SPO2-002	Automated	Pytest
-TC-SPO2-003	Automated	Pytest
-TC-SPO2-004	Automated	Pytest
-TC-TEMP-001	Automated	Pytest
-TC-TEMP-002	Automated	Pytest
-TC-TEMP-003	Automated	Pytest
-TC-TEMP-004	Automated	Pytest
-TC-BAT-001	Automated	Pytest
-TC-BAT-002	Automated	Pytest
-TC-BAT-003	Automated	Pytest
-TC-PARSER-001	Automated	Pytest
-TC-DEVICE-001	Automated	Pytest
-TC-DEVICE-002	Automated	Pytest
-TC-STATE-001	Automated	Pytest
-TC-STATE-002	Automated	Pytest
-TC-STATE-003	Automated	Pytest
-TC-ALARM-001	Automated	Pytest
-TC-ALARM-002	Automated	Pytest / Database
-TC-DB-001	Automated	Pytest / Database
-TC-DB-002	Automated	Pytest / Database
-TC-LOG-001	Automated / Evidence	Application Log
-TC-LOG-002	Automated / Evidence	Application Log
-TC-E2E-001	Automated	Pytest / Database
-TC-E2E-002	Automated	Pytest / Database / Logs
-TC-REG-001	Automated	HTML Test Report
+| Test Case ID | Execution Status | Evidence |
+|---|---|---|
+| TC-HR-001 | Automated | Pytest |
+| TC-HR-002 | Automated | Pytest |
+| TC-HR-003 | Automated | Pytest |
+| TC-HR-004 | Automated | Pytest |
+| TC-SPO2-001 | Automated | Pytest |
+| TC-SPO2-002 | Automated | Pytest |
+| TC-SPO2-003 | Automated | Pytest |
+| TC-SPO2-004 | Automated | Pytest |
+| TC-TEMP-001 | Automated | Pytest |
+| TC-TEMP-002 | Automated | Pytest |
+| TC-TEMP-003 | Automated | Pytest |
+| TC-TEMP-004 | Automated | Pytest |
+| TC-BAT-001 | Automated | Pytest |
+| TC-BAT-002 | Automated | Pytest |
+| TC-BAT-003 | Automated | Pytest |
+| TC-PARSER-001 | Automated | Pytest |
+| TC-DEVICE-001 | Automated | Pytest |
+| TC-DEVICE-002 | Automated | Pytest |
+| TC-STATE-001 | Automated | Pytest |
+| TC-STATE-002 | Automated | Pytest |
+| TC-STATE-003 | Automated | Pytest |
+| TC-ALARM-001 | Automated | Pytest |
+| TC-ALARM-002 | Automated | Pytest / Database |
+| TC-DB-001 | Automated | Pytest / Database |
+| TC-DB-002 | Automated | Pytest / Database |
+| TC-LOG-001 | Automated / Evidence | Application Log |
+| TC-LOG-002 | Automated / Evidence | Application Log |
+| TC-E2E-001 | Automated | Pytest / Database |
+| TC-E2E-002 | Automated | Pytest / Database / Logs |
+| TC-REG-001 | Automated | HTML Test Report |
 
 # 18. Review and Approval
 Role	Name	Status
