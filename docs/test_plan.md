@@ -10,7 +10,7 @@
 | Test Framework | Pytest |
 | Programming Language | Python |
 | Database | SQLite |
-| Reporting | pytest-html |
+| Reporting | `pytest-html` |
 | Status | Active |
 
 ---
@@ -93,7 +93,7 @@ The System Under Test (SUT) is a software-based patient monitoring device simula
 
 The simulator produces physiological readings and processes them through the following workflow:
 
-
+```text
 Patient Monitor Simulator
         ↓
 Reading Generation
@@ -106,20 +106,20 @@ Validation
         ↓
 Alarm Evaluation
         ↓
-Logging
+    Logging
         ↓
 SQLite Database
-
+         ↓
 Device Readings / Alarm Events
-
+```
 ## 6. Requirements Overview
 
 The framework is based on defined software requirements covering physiological parameters, packet processing, alarm behavior, logging, and database persistence.
 
 Requirements are maintained in:
-
+```text
 requirements/medical_device_requirements.csv
-
+```
 The primary requirement categories are:
 
 - Patient physiological parameters
@@ -178,7 +178,7 @@ Examples:
 # 8.3 Integration Testing
 
 Interactions between multiple components are verified.
-
+```text
 Example:
 
 Simulator
@@ -188,9 +188,9 @@ Raw Packet
 Packet Parser
     ↓
 Validation
-
+```
 Another integration workflow is:
-
+```text
 Abnormal Reading
     ↓
 Alarm Evaluation
@@ -198,7 +198,7 @@ Alarm Evaluation
 Alarm State
     ↓
 Database Persistence
-
+```
 # 8.4 System-Level Verification
 
 The complete simulated device workflow is exercised through automated tests to verify that the major components work together as expected.
@@ -220,17 +220,18 @@ The following test types are included:
 - Automated Testing
 
 ## 10. Test Design Techniques
-# 10.1 Boundary Value Analysis
+## 10.1 Boundary Value Analysis
 
 Boundary values are tested to verify correct behavior at the limits of defined acceptable ranges.
 
-Parameter	Invalid Lower	Valid Lower	Valid Upper	Invalid Upper
-Heart Rate	59	60	100	101
-SpO2	94	95	100	101
-Temperature	35.9	36.0	37.5	37.6
-Battery	19	20	100	101
+| Parameter | Invalid Lower | Valid Lower | Valid Upper | Invalid Upper |
+|---|---:|---:|---:|---:|
+| Heart Rate | 59 | 60 | 100 | 101 |
+| SpO2 | 94 | 95 | 100 | 101 |
+| Temperature | 35.9 | 36.0 | 37.5 | 37.6 |
+| Battery | 19 | 20 | 100 | 101 |
 
-# 10.2 Equivalence Partitioning
+## 10.2 Equivalence Partitioning
 
 Input values are divided into valid and invalid partitions.
 
@@ -247,7 +248,7 @@ Invalid:
 Below 60 BPM
 Above 100 BPM
 
-# 10.3 Negative Testing
+## 10.3 Negative Testing
 
 Invalid physiological values and abnormal device conditions are intentionally introduced to verify that the system detects and handles them correctly.
 
@@ -255,67 +256,75 @@ Invalid physiological values and abnormal device conditions are intentionally in
 
 Testing priority is based on the potential impact of incorrect system behavior.
 
-Risk	Impact	Verification Approach
-Incorrect heart-rate validation	High	Boundary and negative testing
-Incorrect SpO2 validation	High	Boundary testing
-Alarm not triggered	Critical	Alarm integration testing
-Alarm event not stored	High	Database verification
-Packet parsing failure	High	Parser testing
-Device reading not stored	High	Database verification
-Missing abnormal-event logging	Medium	Log verification
+| Risk | Impact | Verification Approach |
+|---|---|---|
+| Incorrect heart-rate validation | High | Boundary and negative testing |
+| Incorrect SpO2 validation | High | Boundary testing |
+| Alarm not triggered | Critical | Alarm integration testing |
+| Alarm event not stored | High | Database verification |
+| Packet parsing failure | High | Parser testing |
+| Device reading not stored | High | Database verification |
+| Missing abnormal-event logging | Medium | Log verification |
 
 Critical and high-risk functionality receives higher verification priority.
 
 ## 12. Test Data Strategy
 
-Test data includes:
+Test data is organized by physiological parameter and assigned unique test data IDs for traceability.
 
-- Normal physiological values
-- Boundary values
-- Invalid values
-- Abnormal physiological readings
-- Device status values
-- Raw device packets
+### 12.1 Heart Rate Test Data
 
-Examples include:
+| Parameter | Test Data ID | Test Value | Test Condition | Expected Result |
+|---|---|---:|---|---|
+| Heart Rate | HR1 | 59 BPM | Below minimum boundary | Invalid |
+| Heart Rate | HR2 | 60 BPM | Valid lower boundary | Valid |
+| Heart Rate | HR3 | 80 BPM | Normal value | Valid |
+| Heart Rate | HR4 | 100 BPM | Valid upper boundary | Valid |
+| Heart Rate | HR5 | 101 BPM | Above maximum boundary | Invalid |
+| Heart Rate | HR6 | 120 BPM | Abnormal high value | Invalid |
 
-Heart Rate
-40   → Invalid
-60   → Valid
-80   → Valid
-100  → Valid
-110  → Invalid
-120  → Invalid
-150  → Invalid
-SpO2
-94   → Invalid
-95   → Valid
-97   → Valid
-100  → Valid
-101  → Invalid
-Temperature
-35.9 → Invalid
-36.0 → Valid
-36.5 → Valid
-37.5 → Valid
-37.6 → Invalid
-Battery
-19   → Invalid
-20   → Valid
-50   → Valid
-100  → Valid
+### 12.2 SpO2 Test Data
 
-Test data is designed to cover normal, boundary, and abnormal conditions.
+| Parameter | Test Data ID | Test Value | Test Condition | Expected Result |
+|---|---|---:|---|---|
+| SpO2 | SPO2-1 | 94% | Below minimum boundary | Invalid |
+| SpO2 | SPO2-2 | 95% | Valid lower boundary | Valid |
+| SpO2 | SPO2-3 | 97% | Normal value | Valid |
+| SpO2 | SPO2-4 | 100% | Valid upper boundary | Valid |
+| SpO2 | SPO2-5 | 101% | Above maximum boundary | Invalid |
+
+### 12.3 Temperature Test Data
+
+| Parameter | Test Data ID | Test Value | Test Condition | Expected Result |
+|---|---|---:|---|---|
+| Temperature | TEMP-1 | 35.9°C | Below minimum boundary | Invalid |
+| Temperature | TEMP-2 | 36.0°C | Valid lower boundary | Valid |
+| Temperature | TEMP-3 | 36.5°C | Normal value | Valid |
+| Temperature | TEMP-4 | 37.5°C | Valid upper boundary | Valid |
+| Temperature | TEMP-5 | 37.6°C | Above maximum boundary | Invalid |
+
+### 12.4 Battery Test Data
+
+| Parameter | Test Data ID | Test Value | Test Condition | Expected Result |
+|---|---|---:|---|---|
+| Battery | BAT-1 | 19% | Below minimum boundary | Invalid |
+| Battery | BAT-2 | 20% | Valid lower boundary | Valid |
+| Battery | BAT-3 | 50% | Normal value | Valid |
+| Battery | BAT-4 | 100% | Valid upper boundary | Valid |
+
+Test data is designed to support **boundary value analysis, normal-condition testing, negative testing, and traceability to the corresponding test cases**.
 
 ## 13. Test Environment
-Component	Configuration
-Operating System	Windows 11
-Programming Language	Python 3.14
-Test Framework	Pytest
-Database	SQLite
-Reporting	pytest-html
-IDE	Visual Studio Code
-Version Control	Git / GitHub
+
+| Component | Configuration |
+|---|---|
+| Operating System | Windows 11 |
+| Programming Language | Python 3.14 |
+| Test Framework | Pytest |
+| Database | SQLite |
+| Reporting | `pytest-html` |
+| IDE | Visual Studio Code |
+| Version Control | Git / GitHub |
 
 The tests are executed within the project's Python virtual environment.
 
@@ -341,17 +350,17 @@ Automated testing provides repeatable execution, faster regression testing, and 
 
 Tests are executed from the project root using Pytest.
 
-Standard execution:
+Standard execution: 
 
-python -m pytest -v
+`python -m pytest -v`
 
 Test collection can be verified using:
 
-python -m pytest --collect-only -q
+`python -m pytest --collect-only -q`
 
 HTML execution evidence is generated using:
 
-python -m pytest -v --html=reports/test_report.html --self-contained-html
+`python -m pytest -v --html=reports/test_report.html --self-contained-html`
 
 The test suite is executed after significant changes to the simulator, validation logic, database functionality, or automated tests.
 
@@ -370,9 +379,9 @@ The report provides:
 - Failure information
 
 Reports are maintained under:
-
+```text
 reports/
-
+```
 Generated reports are excluded from source control using .gitignore.
 
 ## 17. Logging Strategy
@@ -388,15 +397,15 @@ The framework logs:
 - Database persistence events
 
 Log files are maintained under:
-
+```text
 logs/
-
+```
 Logs provide additional evidence for troubleshooting, debugging, and verification.
 
 ## 18. Alarm Verification Strategy
 
 Alarm verification covers the abnormal-condition workflow:
-
+```text
 Abnormal Reading
        ↓
 Parameter Evaluation
@@ -408,7 +417,7 @@ Device State = ALARM
 Alarm Logging
        ↓
 Alarm Event Database Storage
-
+```
 The verification confirms that abnormal physiological conditions result in the expected alarm behavior and that alarm events are persisted.
 
 ## 19. Database Verification Strategy
@@ -420,17 +429,17 @@ The framework verifies two primary database entities.
 Device Readings
 
 Stored in:
-
+```text
 device_readings
-
+```
 The verification confirms that generated device readings are correctly persisted.
 
 Alarm Events
 
 Stored in:
-
+```text
 alarm_events
-
+```
 The verification confirms that abnormal readings resulting in an alarm are stored as alarm events.
 
 Database verification is performed using automated Pytest tests and SQL queries.
@@ -438,15 +447,15 @@ Database verification is performed using automated Pytest tests and SQL queries.
 ## 20. Requirements Traceability
 
 Requirements are maintained in:
-
+```text
 requirements/medical_device_requirements.csv
-
+```
 Requirement-to-test mapping is maintained in:
-
+```text
 requirements/traceability_matrix.csv
-
+```
 The traceability relationship is:
-
+```text
 Requirement
      ↓
 Test Case
@@ -456,7 +465,7 @@ Automated Test
 Test Result
      ↓
 Test Evidence
-
+```
 Test case identifiers are implemented using the custom Pytest marker:
 
 @pytest.mark.tc_id("TC-HR-001")
@@ -494,21 +503,27 @@ Changes are committed to the repository to maintain a history of project develop
 
 Changes to requirements or system behavior should follow this general process:
 
+### Change Control Workflow
+
+```text
 Requirement Change
-       ↓
+        ↓
 Impact Assessment
-       ↓
+        ↓
 Requirement Update
-       ↓
+        ↓
 Test Case Review
-       ↓
+        ↓
 Automation Update
-       ↓
+        ↓
 Regression Testing
-       ↓
+        ↓
 Traceability Update
-       ↓
+        ↓
 Test Evidence Update
+```
+
+### Change Control Principle
 
 Changes affecting validated functionality should trigger an appropriate regression test.
 
@@ -621,4 +636,4 @@ Test documentation should be reviewed before being considered finalized.
 
 | Version | Date | Description | Author |
 |---|---|---|---|
-| 1.0 | 2026-08-17 | Initial Test Plan | Project Author |
+| 1.0 | 2026-08-26 | Initial Test Plan | Project Author |
