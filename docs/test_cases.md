@@ -457,7 +457,7 @@ Device state should change from: READY → MONITORING
 
 ### Expected Result
 
-Device state should change from: OFF
+Device state should change to: OFF
 
 # 10. Alarm Test Cases
 
