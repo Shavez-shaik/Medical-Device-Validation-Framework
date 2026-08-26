@@ -745,7 +745,7 @@ This conclusion applies only to the software simulation and verification scope d
 
 | Version | Date       | Description                                                              | Author         |
 | ------- | ---------- | ------------------------------------------------------------------------ | -------------- |
-| 1.0     | 2026-08-17 | Initial Validation Summary based on final automated verification results | Project Author |
+| 1.0     | 2026-08-26 | Initial Validation Summary based on final automated verification results | Project Author |
 
 ---
 
