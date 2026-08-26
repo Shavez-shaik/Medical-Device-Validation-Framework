@@ -282,6 +282,7 @@ Temperature of 37.6°C should be rejected as invalid.
 ---
 
 # 6. Battery Test Cases
+
 ## TC-BAT-001 — Valid Minimum Battery
 
 | Field | Details |
@@ -351,299 +352,382 @@ Battery level of 19% should be rejected as invalid.
 
 DEVICE_ID=PM001|HR=80|SPO2=98|TEMP=36.5|BAT=75|STATUS=MEASURING
 
+### Test Steps
 
-Test Steps
-1. Provide the raw packet to parse_packet().
+1. Provide the raw packet to `parse_packet()`.
 2. Parse the packet.
 3. Verify the returned structured data.
 
-Expected Result
+### Expected Result
 
 The packet should be successfully converted into structured device data.
 
+---
+
 # 8. Device Simulator Test Cases
-TC-DEVICE-001 — Generate Normal Reading
-Field	Details
-Test Case ID	TC-DEVICE-001
-Requirement ID	REQ-DEVICE-001
-Test Scenario	Generate a normal physiological reading
-Test Type	Functional
-Risk	High
-Automation Status	Automated
-Expected Result
+
+## TC-DEVICE-001 — Generate Normal Reading
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC-DEVICE-001 |
+| Requirement ID | REQ-DEVICE-001 |
+| Test Scenario | Generate a normal physiological reading |
+| Test Type | Functional |
+| Risk | High |
+| Automation Status | Automated |
+
+### Expected Result
 
 The simulator should generate a reading containing:
 
-Device ID
-Heart rate
-SpO2
-Temperature
-Battery
-Timestamp
-Device status
+- Device ID
+- Heart rate
+- SpO2
+- Temperature
+- Battery
+- Timestamp
+- Device status
 
 The generated physiological values should fall within the configured normal ranges.
 
-TC-DEVICE-002 — Generate Abnormal Reading
-Field	Details
-Test Case ID	TC-DEVICE-002
-Requirement ID	REQ-DEVICE-002
-Test Scenario	Generate an abnormal physiological reading
-Test Type	Negative
-Risk	Critical
-Automation Status	Automated
-Expected Result
+---
+
+## TC-DEVICE-002 — Generate Abnormal Reading
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC-DEVICE-002 |
+| Requirement ID | REQ-DEVICE-002 |
+| Test Scenario | Generate an abnormal physiological reading |
+| Test Type | Negative |
+| Risk | Critical |
+| Automation Status | Automated |
+
+### Expected Result
 
 The simulator should generate abnormal physiological values and an alarm status.
 
+---
+
 # 9. Device State Test Cases
-TC-STATE-001 — Power On Device
-Field	Details
-Test Case ID	TC-STATE-001
-Requirement ID	REQ-STATE-001
-Test Scenario	Power on the device
-Test Type	Functional
-Risk	High
-Automation Status	Automated
-Expected Result
 
-Device state should change from:
+## TC-STATE-001 — Power On Device
 
-OFF → READY
-TC-STATE-002 — Start Monitoring
-Field	Details
-Test Case ID	TC-STATE-002
-Requirement ID	REQ-STATE-002
-Test Scenario	Start patient monitoring
-Test Type	Functional
-Risk	High
-Automation Status	Automated
-Expected Result
+| Field | Details |
+|---|---|
+| Test Case ID | TC-STATE-001 |
+| Requirement ID | REQ-STATE-001 |
+| Test Scenario | Power on the device |
+| Test Type | Functional |
+| Risk | High |
+| Automation Status | Automated |
 
-Device state should change from:
+### Expected Result
 
-READY → MONITORING
-TC-STATE-003 — Power Off Device
-Field	Details
-Test Case ID	TC-STATE-003
-Requirement ID	REQ-STATE-003
-Test Scenario	Power off the device
-Test Type	Functional
-Risk	Medium
-Automation Status	Automated
-Expected Result
+Device state should change from: OFF → READY
 
-Device state should change to:
+# 9. Device State Test Cases
 
-OFF
+## TC-STATE-002 — Start Monitoring
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC-STATE-002 |
+| Requirement ID | REQ-STATE-002 |
+| Test Scenario | Start patient monitoring |
+| Test Type | Functional |
+| Risk | High |
+| Automation Status | Automated |
+
+### Expected Result
+
+Device state should change from: READY → MONITORING
+
+## TC-STATE-003 — Power Off Device
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC-STATE-003 |
+| Requirement ID | REQ-STATE-003 |
+| Test Scenario | Power off the device |
+| Test Type | Functional |
+| Risk | Medium |
+| Automation Status | Automated |
+
+### Expected Result
+
+Device state should change from: OFF
 
 # 10. Alarm Test Cases
-TC-ALARM-001 — Detect Abnormal Reading
-Field	Details
-Test Case ID	TC-ALARM-001
-Requirement ID	REQ-ALARM-001
-Test Scenario	Evaluate an abnormal physiological reading
-Test Type	Integration
-Risk	Critical
-Automation Status	Automated
-Test Steps
-Generate an abnormal reading.
-Pass the reading to evaluate_reading().
-Verify the returned result.
-Verify the device state.
-Expected Result
 
-The result should be:
+## TC-ALARM-001 — Detect Abnormal Reading
 
-ALARM
+| Field | Details |
+|---|---|
+| Test Case ID | TC-ALARM-001 |
+| Requirement ID | REQ-ALARM-001 |
+| Test Scenario | Evaluate an abnormal physiological reading |
+| Test Type | Integration |
+| Risk | Critical |
+| Automation Status | Automated |
 
-and the device state should become:
+### Test Steps
 
-ALARM
-TC-ALARM-002 — Alarm Event Persistence
-Field	Details
-Test Case ID	TC-ALARM-002
-Requirement ID	REQ-DB-002
-Test Scenario	Verify abnormal reading is stored as an alarm event
-Test Type	Database / Integration
-Risk	Critical
-Automation Status	Automated
-Test Steps
-Generate an abnormal reading.
-Evaluate the reading.
-Query the alarm_events table.
-Verify the latest alarm event.
-Expected Result
+1. Generate an abnormal reading.
+2. Pass the reading to `evaluate_reading()`.
+3. Verify the returned result.
+4. Verify the device state.
 
-An alarm event should be stored in the database with the corresponding device and physiological values.
+### Expected Result
 
+The result should be: ALARM
 # 11. Database Test Cases
-TC-DB-001 — Device Reading Persistence
-Field	Details
-Test Case ID	TC-DB-001
-Requirement ID	REQ-DB-001
-Test Scenario	Verify normal device reading persistence
-Test Type	Database / Integration
-Risk	High
-Automation Status	Automated
-Test Steps
-Generate a device reading.
-Parse the reading if required.
-Save the reading using save_reading().
-Query the device_readings table.
-Compare stored values with the generated values.
-Expected Result
+
+## TC-DB-001 — Device Reading Persistence
+
+| Field | Details |
+|---|---|
+| **Test Case ID** | TC-DB-001 |
+| **Requirement ID** | REQ-DB-001 |
+| **Test Scenario** | Verify normal device reading persistence |
+| **Test Type** | Database / Integration |
+| **Risk** | High |
+| **Automation Status** | Automated |
+
+### Test Steps
+
+1. Generate a device reading.
+2. Parse the reading if required.
+3. Save the reading using `save_reading()`.
+4. Query the `device_readings` table.
+5. Compare stored values with the generated values.
+
+### Expected Result
 
 The stored database record should match the generated device reading.
 
-TC-DB-002 — Alarm Event Persistence
-Field	Details
-Test Case ID	TC-DB-002
-Requirement ID	REQ-DB-002
-Test Scenario	Verify alarm event persistence
-Test Type	Database
-Risk	Critical
-Automation Status	Automated
-Expected Result
+---
 
-The abnormal reading should be stored in the alarm_events table.
+## TC-DB-002 — Alarm Event Persistence
+
+| Field | Details |
+|---|---|
+| **Test Case ID** | TC-DB-002 |
+| **Requirement ID** | REQ-DB-002 |
+| **Test Scenario** | Verify alarm event persistence |
+| **Test Type** | Database |
+| **Risk** | Critical |
+| **Automation Status** | Automated |
+
+### Expected Result
+
+The abnormal reading should be stored in the `alarm_events` table.
 
 # 12. Logging Test Cases
-TC-LOG-001 — Device State Logging
-Field	Details
-Test Case ID	TC-LOG-001
-Requirement ID	REQ-LOG-001
-Test Scenario	Verify device state changes are logged
-Test Type	Functional
-Risk	Medium
-Automation Status	Automated / Evidence
-Expected Result
+
+## TC-LOG-001 — Device State Logging
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC-LOG-001 |
+| Requirement ID | REQ-LOG-001 |
+| Test Scenario | Verify device state changes are logged |
+| Test Type | Functional |
+| Risk | Medium |
+| Automation Status | Automated / Evidence |
+
+## Expected Result
 
 Device state transitions should generate corresponding log entries.
 
-TC-LOG-002 — Alarm Logging
-Field	Details
-Test Case ID	TC-LOG-002
-Requirement ID	REQ-LOG-002
-Test Scenario	Verify abnormal/alarm events are logged
-Test Type	Functional
-Risk	High
-Automation Status	Automated / Evidence
-Expected Result
+---
+
+## TC-LOG-002 — Alarm Logging
+
+| Field | Details |
+|---|---|
+| Test Case ID | TC-LOG-002 |
+| Requirement ID | REQ-LOG-002 |
+| Test Scenario | Verify abnormal/alarm events are logged |
+| Test Type | Functional |
+| Risk | High |
+| Automation Status | Automated / Evidence |
+
+## Expected Result
 
 An alarm event should generate a warning log containing relevant device and physiological information.
-
 # 13. End-to-End Test Cases
-TC-E2E-001 — Normal Device Workflow
-Field	Details
-Test Case ID	TC-E2E-001
-Requirement ID	REQ-E2E-001
-Test Scenario	Verify normal device workflow
-Test Type	System-Level
-Risk	High
-Automation Status	Automated
-Workflow
-Device
-  ↓
-Generate Reading
-  ↓
-Generate Raw Packet
-  ↓
-Parse Packet
-  ↓
-Validate Reading
-  ↓
-Save Reading
-  ↓
-Verify Database
-Expected Result
+
+## TC-E2E-001 — Normal Device Workflow
+
+| Field | Details |
+|---|---|
+| **Test Case ID** | TC-E2E-001 |
+| **Requirement ID** | REQ-E2E-001 |
+| **Test Scenario** | Verify normal device workflow |
+| **Test Type** | System-Level |
+| **Risk** | High |
+| **Automation Status** | Automated |
+
+### Workflow
+
+<div align="center">
+
+**Device**
+
+↓
+
+**Generate Reading**
+
+↓
+
+**Generate Raw Packet**
+
+↓
+
+**Parse Packet**
+
+↓
+
+**Validate Reading**
+
+↓
+
+**Save Reading**
+
+↓
+
+**Verify Database**
+
+</div>
+
+### Expected Result
 
 The complete normal workflow should execute successfully and the device reading should be persisted.
 
-TC-E2E-002 — Abnormal Device Workflow
-Field	Details
-Test Case ID	TC-E2E-002
-Requirement ID	REQ-E2E-002
-Test Scenario	Verify abnormal device workflow
-Test Type	System-Level
-Risk	Critical
-Automation Status	Automated
-Workflow
-Abnormal Reading
-       ↓
-Parameter Evaluation
-       ↓
-Alarm Detection
-       ↓
-Device State = ALARM
-       ↓
-Alarm Logging
-       ↓
-Alarm Event Database Storage
-Expected Result
+---
+
+## TC-E2E-002 — Abnormal Device Workflow
+
+| Field | Details |
+|---|---|
+| **Test Case ID** | TC-E2E-002 |
+| **Requirement ID** | REQ-E2E-002 |
+| **Test Scenario** | Verify abnormal device workflow |
+| **Test Type** | System-Level |
+| **Risk** | Critical |
+| **Automation Status** | Automated |
+
+### Workflow
+
+<div align="center">
+
+**Abnormal Reading**
+
+↓
+
+**Parameter Evaluation**
+
+↓
+
+**Alarm Detection**
+
+↓
+
+**Device State = ALARM**
+
+↓
+
+**Alarm Logging**
+
+↓
+
+**Alarm Event Database Storage**
+
+</div>
+
+### Expected Result
 
 The abnormal workflow should result in an alarm state, corresponding log evidence, and alarm-event database persistence.
 
 # 14. Regression Test Cases
-TC-REG-001 — Full Automated Regression Suite
-Field	Details
-Test Case ID	TC-REG-001
-Requirement ID	REQ-REG-001
-Test Scenario	Execute the complete automated regression suite
-Test Type	Regression
-Risk	High
-Automation Status	Automated
-Test Steps
-Execute the complete Pytest suite.
-Verify test collection.
-Review passed and failed tests.
-Review the HTML test report.
-Review any intentional failure separately.
-Expected Result
 
-All expected regression tests should execute successfully. Any known intentional failure should be clearly identified and excluded from defect interpretation.
+## TC-REG-001 — Full Automated Regression Suite
 
-## 15. Test Case Automation Mapping
+| Field | Details |
+|---|---|
+| **Test Case ID** | TC-REG-001 |
+| **Requirement ID** | REQ-REG-001 |
+| **Test Scenario** | Execute the complete automated regression suite |
+| **Test Type** | Regression |
+| **Risk** | High |
+| **Automation Status** | Automated |
+
+## Test Steps
+
+1. Execute the complete Pytest regression suite.
+2. Verify that all expected test cases are collected.
+3. Review passed, failed, and skipped tests.
+4. Review the generated HTML test report.
+5. Review any intentional/expected failure separately.
+
+## Expected Result
+
+All expected regression tests should execute successfully. Any known intentional failure should be clearly identified and excluded from defect interpretation. The HTML test report should accurately reflect the test execution results.
+
+# 15. Test Case Automation Mapping
 
 The documented test cases are mapped to automated Pytest tests using the custom test-case marker.
 
-Example:
+### Example
 
+```python
 @pytest.mark.tc_id("TC-HR-001")
 def test_valid_minimum_heart_rate():
     assert validate_heart_rate(60)
+```
 
-The mapping provides traceability:
+### Traceability Mapping
 
-Requirement
-     ↓
-Test Case ID
-     ↓
-Pytest Test
-     ↓
-Execution Result
-     ↓
-Test Evidence
+```text
+                    Requirement
+                         ↓
+                   Test Case ID
+                         ↓
+                    Pytest Test
+                         ↓
+                  Execution Result
+                         ↓
+                    Test Evidence
+```
+
+---
 
 # 16. Test Case Summary
-Test Area	Test Cases
-Heart Rate	4
-SpO2	4
-Temperature	4
-Battery	3
-Packet Parser	1
-Device Simulator	2
-Device State	3
-Alarm	2
-Database	2
-Logging	2
-End-to-End	2
-Regression	1
-Total Documented Test Cases	30
 
-The number of documented test cases may differ from the number of automated Pytest test functions because parameterized tests can execute multiple test cases from a single test function.
+| Test Area | Test Cases |
+|---|---:|
+| Heart Rate | 4 |
+| SpO2 | 4 |
+| Temperature | 4 |
+| Battery | 3 |
+| Packet Parser | 1 |
+| Device Simulator | 2 |
+| Device State | 3 |
+| Alarm | 2 |
+| Database | 2 |
+| Logging | 2 |
+| End-to-End | 2 |
+| Regression | 1 |
+| **Total Documented Test Cases** | **30** |
+
+> **Note:** The number of documented test cases may differ from the number of automated Pytest test functions because parameterized tests can execute multiple test cases from a single test function.
+
+---
 
 # 17. Test Execution Status
+
 | Test Case ID | Execution Status | Evidence |
 |---|---|---|
 | TC-HR-001 | Automated | Pytest |
@@ -677,7 +761,10 @@ The number of documented test cases may differ from the number of automated Pyte
 | TC-E2E-002 | Automated | Pytest / Database / Logs |
 | TC-REG-001 | Automated | HTML Test Report |
 
+---
+
 # 18. Review and Approval
+
 | Role | Name | Status |
 |---|---|---|
 | QA / Validation Engineer | Project Author | Draft |
