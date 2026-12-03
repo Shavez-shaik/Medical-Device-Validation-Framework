@@ -489,7 +489,7 @@ The result should be: ALARM
 | Field | Details |
 |---|---|
 | **Test Case ID** | TC-DB-001 |
-| **Requirement ID** | REQ-DB-001 |
+| **Requirement ID** | REQ-DB-001, REQ-DB-002 |
 | **Test Scenario** | Verify normal device reading persistence |
 | **Test Type** | Database / Integration |
 | **Risk** | High |
@@ -514,7 +514,7 @@ The stored database record should match the generated device reading.
 | Field | Details |
 |---|---|
 | **Test Case ID** | TC-DB-002 |
-| **Requirement ID** | REQ-DB-002 |
+| **Requirement ID** | REQ-ALM-003 |
 | **Test Scenario** | Verify alarm event persistence |
 | **Test Type** | Database |
 | **Risk** | Critical |
@@ -548,7 +548,7 @@ Device state transitions should generate corresponding log entries.
 | Field | Details |
 |---|---|
 | Test Case ID | TC-LOG-002 |
-| Requirement ID | REQ-LOG-002 |
+| Requirement ID | REQ-LOG-002, REQ-ALM-004 |
 | Test Scenario | Verify abnormal/alarm events are logged |
 | Test Type | Functional |
 | Risk | High |
