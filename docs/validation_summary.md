@@ -11,8 +11,8 @@
 | Programming Language  | Python 3.14                         |
 | Database              | SQLite                              |
 | Reporting             | pytest-html                         |
-| Requirements          | 23                                  |
-| Traceability Mappings | 23                                  |
+| Requirements          | 22                                  |
+| Traceability Mappings | 22                                  |
 | Test Cases Collected  | 41                                  |
 | Passed                | 40                                  |
 | Expected Failures     | 1                                   |
@@ -137,7 +137,7 @@ The following activities were not performed:
 
 ## 6. Requirements Summary
 
-The project contains **23 defined software requirements**.
+The project contains **22 defined software requirements**.
 
 | Requirement Category                     | Number of Requirements |
 | ---------------------------------------- | ---------------------: |
@@ -148,7 +148,7 @@ The project contains **23 defined software requirements**.
 | Data Persistence                         |                      2 |
 | Logging                                  |                      2 |
 | Device Behavior                          |                      3 |
-| **Total**                                |                 **23** |
+| **Total**                                |                 **22** |
 
 The requirements are maintained in:
 
@@ -160,7 +160,7 @@ requirements/medical_device_requirements.csv
 
 ## 7. Requirements Traceability
 
-All 23 requirements have corresponding entries in the requirements traceability matrix.
+All 22 requirements have corresponding entries in the requirements traceability matrix.
 
 The traceability relationship is:
 
@@ -188,8 +188,8 @@ requirements/traceability_matrix.csv
 
 | Metric                                 | Result |
 | -------------------------------------- | -----: |
-| Total Requirements                     |     23 |
-| Requirements with Traceability Mapping |     23 |
+| Total Requirements                     |     22 |
+| Requirements with Traceability Mapping |     22 |
 | Requirements without Mapping           |      0 |
 | Traceability Coverage                  |   100% |
 
@@ -679,9 +679,9 @@ The results demonstrate software verification practices within the defined simul
 Based on the final verification activities:
 
 ```text
-23 Requirements
+22 Requirements
         ↓
-23 Traceability Mappings
+22 Traceability Mappings
         ↓
 41 Test Instances
         ↓
@@ -693,7 +693,7 @@ Based on the final verification activities:
 
 The software-based Medical Device Validation Framework successfully completed its defined automated verification activities.
 
-All **23 documented requirements have corresponding traceability mappings**, and the automated test suite completed with **no unexpected failures**.
+All **22 documented requirements have corresponding traceability mappings**, and the automated test suite completed with **no unexpected failures**.
 
 The verification evidence demonstrates coverage of:
 
@@ -719,8 +719,8 @@ This conclusion applies only to the software simulation and verification scope d
 
 | Metric                            | Final Result |
 | --------------------------------- | -----------: |
-| Total Requirements                |       **23** |
-| Traceability Mappings             |       **23** |
+| Total Requirements                |       **22** |
+| Traceability Mappings             |       **22** |
 | Requirement Traceability Coverage |     **100%** |
 | Total Test Instances              |       **41** |
 | Passed                            |       **40** |
@@ -757,8 +757,8 @@ MEDICAL DEVICE VALIDATION FRAMEWORK
 FINAL SOFTWARE VERIFICATION STATUS
 ====================================================
 
-Requirements                  : 23
-Traceability Mappings         : 23
+Requirements                  : 22
+Traceability Mappings         : 22
 Test Instances                : 41
 Passed                        : 40
 Expected Failures (XFAIL)     : 1
