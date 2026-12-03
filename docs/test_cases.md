@@ -341,7 +341,7 @@ Battery level of 19% should be rejected as invalid.
 | Field | Details |
 |---|---|
 | Test Case ID | TC-PARSER-001 |
-| Requirement ID | REQ-COMM-001 |
+| Requirement ID | REQ-PKT-002, REQ-PKT-003 |
 | Test Scenario | Parse a valid raw device packet |
 | Test Type | Functional |
 | Risk | High |
@@ -371,7 +371,7 @@ The packet should be successfully converted into structured device data.
 | Field | Details |
 |---|---|
 | Test Case ID | TC-DEVICE-001 |
-| Requirement ID | REQ-DEVICE-001 |
+| Requirement ID | REQ-PKT-001 |
 | Test Scenario | Generate a normal physiological reading |
 | Test Type | Functional |
 | Risk | High |
@@ -398,7 +398,7 @@ The generated physiological values should fall within the configured normal rang
 | Field | Details |
 |---|---|
 | Test Case ID | TC-DEVICE-002 |
-| Requirement ID | REQ-DEVICE-002 |
+| Requirement ID | REQ-ALM-001 |
 | Test Scenario | Generate an abnormal physiological reading |
 | Test Type | Negative |
 | Risk | Critical |
@@ -417,7 +417,7 @@ The simulator should generate abnormal physiological values and an alarm status.
 | Field | Details |
 |---|---|
 | Test Case ID | TC-STATE-001 |
-| Requirement ID | REQ-STATE-001 |
+| Requirement ID | REQ-DEV-001 |
 | Test Scenario | Power on the device |
 | Test Type | Functional |
 | Risk | High |
@@ -434,7 +434,7 @@ Device state should change from: OFF → READY
 | Field | Details |
 |---|---|
 | Test Case ID | TC-STATE-002 |
-| Requirement ID | REQ-STATE-002 |
+| Requirement ID | REQ-DEV-002 |
 | Test Scenario | Start patient monitoring |
 | Test Type | Functional |
 | Risk | High |
@@ -449,7 +449,7 @@ Device state should change from: READY → MONITORING
 | Field | Details |
 |---|---|
 | Test Case ID | TC-STATE-003 |
-| Requirement ID | REQ-STATE-003 |
+| Requirement ID | REQ-DEV-003 |
 | Test Scenario | Power off the device |
 | Test Type | Functional |
 | Risk | Medium |
@@ -466,7 +466,7 @@ Device state should change to: OFF
 | Field | Details |
 |---|---|
 | Test Case ID | TC-ALARM-001 |
-| Requirement ID | REQ-ALARM-001 |
+| Requirement ID | REQ-ALM-001, REQ-ALM-002 |
 | Test Scenario | Evaluate an abnormal physiological reading |
 | Test Type | Integration |
 | Risk | Critical |
@@ -564,7 +564,7 @@ An alarm event should generate a warning log containing relevant device and phys
 | Field | Details |
 |---|---|
 | **Test Case ID** | TC-E2E-001 |
-| **Requirement ID** | REQ-E2E-001 |
+| **Requirement ID** | REQ-PKT-001, REQ-PKT-002, REQ-DB-001 |
 | **Test Scenario** | Verify normal device workflow |
 | **Test Type** | System-Level |
 | **Risk** | High |
@@ -613,7 +613,7 @@ The complete normal workflow should execute successfully and the device reading 
 | Field | Details |
 |---|---|
 | **Test Case ID** | TC-E2E-002 |
-| **Requirement ID** | REQ-E2E-002 |
+| **Requirement ID** | REQ-ALM-001, REQ-ALM-002, REQ-ALM-003, REQ-ALM-004 |
 | **Test Scenario** | Verify abnormal device workflow |
 | **Test Type** | System-Level |
 | **Risk** | Critical |
@@ -658,7 +658,7 @@ The abnormal workflow should result in an alarm state, corresponding log evidenc
 | Field | Details |
 |---|---|
 | **Test Case ID** | TC-REG-001 |
-| **Requirement ID** | REQ-REG-001 |
+| **Requirement ID** | All (regression) |
 | **Test Scenario** | Execute the complete automated regression suite |
 | **Test Type** | Regression |
 | **Risk** | High |
