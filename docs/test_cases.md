@@ -86,7 +86,7 @@ Heart rate of 100 BPM should be accepted as valid.
 | Field | Details |
 |---|---|
 | Test Case ID | TC-HR-003 |
-| Requirement ID | REQ-HR-001 |
+| Requirement ID | REQ-HR-002 |
 | Test Scenario | Validate heart rate below acceptable range |
 | Preconditions | Validation function is available |
 | Test Data | Heart Rate = 59 BPM |
@@ -111,7 +111,7 @@ Heart rate of 59 BPM should be rejected as invalid.
 | Field | Details |
 |---|---|
 | Test Case ID | TC-HR-004 |
-| Requirement ID | REQ-HR-001 |
+| Requirement ID | REQ-HR-002 |
 | Test Scenario | Validate heart rate above acceptable range |
 | Preconditions | Validation function is available |
 | Test Data | Heart Rate = 101 BPM |
@@ -180,7 +180,7 @@ SpO2 of 100% should be accepted as valid.
 | Field | Details |
 |---|---|
 | Test Case ID | TC-SPO2-003 |
-| Requirement ID | REQ-SPO2-001 |
+| Requirement ID | REQ-SPO2-002 |
 | Test Scenario | Validate SpO2 below acceptable range |
 | Test Data | SpO2 = 94% |
 | Test Type | Negative / Boundary |
@@ -198,7 +198,7 @@ SpO2 of 94% should be rejected as invalid.
 | Field | Details |
 |---|---|
 | Test Case ID | TC-SPO2-004 |
-| Requirement ID | REQ-SPO2-001 |
+| Requirement ID | REQ-SPO2-002 |
 | Test Scenario | Validate SpO2 above acceptable range |
 | Test Data | SpO2 = 101% |
 | Test Type | Negative / Boundary |
@@ -252,7 +252,7 @@ Temperature of 37.5°C should be accepted as valid.
 | Field | Details |
 |---|---|
 | Test Case ID | TC-TEMP-003 |
-| Requirement ID | REQ-TEMP-001 |
+| Requirement ID | REQ-TEMP-002 |
 | Test Data | Temperature = 35.9°C |
 | Test Type | Negative / Boundary |
 | Risk | High |
@@ -269,7 +269,7 @@ Temperature of 35.9°C should be rejected as invalid.
 | Field | Details |
 |---|---|
 | Test Case ID | TC-TEMP-004 |
-| Requirement ID | REQ-TEMP-001 |
+| Requirement ID | REQ-TEMP-002 |
 | Test Data | Temperature = 37.6°C |
 | Test Type | Negative / Boundary |
 | Risk | High |
@@ -322,7 +322,7 @@ Battery level of 100% should be accepted as valid.
 | Field | Details |
 |---|---|
 | Test Case ID | TC-BAT-003 |
-| Requirement ID | REQ-BAT-001 |
+| Requirement ID | REQ-BAT-002 |
 | Test Data | Battery = 19% |
 | Test Type | Negative / Boundary |
 | Risk | Medium |
