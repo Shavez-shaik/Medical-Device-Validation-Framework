@@ -112,7 +112,7 @@ Medical Device Requirements
 
 ## 5. Requirements Coverage
 
-The project contains **23 documented medical-device software requirements** covering:
+The project contains **22 documented medical-device software requirements** covering:
 
 | Requirement Area     | Coverage                                          |
 | -------------------- | ------------------------------------------------- |
@@ -165,9 +165,9 @@ Verification Status
 
 | Metric                         |      Result |
 | ------------------------------ | ----------: |
-| Requirements                   |      **23** |
-| Traceability Mappings          |      **23** |
-| Requirements with Test Mapping | **23 / 23** |
+| Requirements                   |      **22** |
+| Traceability Mappings          |      **22** |
+| Requirements with Test Mapping | **22 / 22** |
 | Traceability Coverage          |    **100%** |
 
 ---
@@ -435,7 +435,7 @@ Documents the verification scenarios and their relationship to automated tests.
 
 ### Requirements
 
-Defines the 23 software requirements used as the basis for verification.
+Defines the 22 software requirements used as the basis for verification.
 
 ### Traceability Matrix
 
@@ -583,8 +583,8 @@ This project demonstrates a structured approach to **medical-device software QA 
 Final verification baseline:
 
 ```text
-23 Requirements
-23 Traceability Mappings
+22 Requirements
+22 Traceability Mappings
 41 Test Instances
 40 Passed
 1 XFAIL
