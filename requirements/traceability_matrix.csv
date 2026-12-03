@@ -1,23 +1,23 @@
 Requirement_ID,Requirement_Title,Test_Case_ID,Automated_Test,Test_File,Verification_Status
-REQ-HR-001,Heart Rate Range,TC-HR-001,test_heart_rate_validation,tests/test_validation.py,Verified
-REQ-HR-002,Abnormal Heart Rate,TC-HR-002,test_heart_rate_validation,tests/test_validation.py,Verified
-REQ-SPO2-001,SpO2 Range,TC-SPO2-001,test_spo2_validation,tests/test_patient_parameters.py,Verified
-REQ-SPO2-002,Abnormal SpO2,TC-SPO2-002,test_spo2_validation,tests/test_patient_parameters.py,Verified
-REQ-TEMP-001,Temperature Range,TC-TEMP-001,test_temperature_validation,tests/test_patient_parameters.py,Verified
-REQ-TEMP-002,Abnormal Temperature,TC-TEMP-002,test_temperature_validation,tests/test_patient_parameters.py,Verified
-REQ-BAT-001,Battery Range,TC-BAT-001,test_battery_validation,tests/test_patient_parameters.py,Verified
-REQ-BAT-002,Low Battery,TC-BAT-002,test_battery_validation,tests/test_patient_parameters.py,Verified
-REQ-PKT-001,Raw Packet Generation,TC-PKT-001,test_parse_normal_packet,tests/test_packet_parser.py,Verified
-REQ-PKT-002,Packet Parsing,TC-PKT-002,test_parse_normal_packet,tests/test_packet_parser.py,Verified
-REQ-PKT-003,Data Type Conversion,TC-PKT-003,test_parse_normal_packet,tests/test_packet_parser.py,Verified
+REQ-HR-001,Heart Rate Range,"TC-HR-001, TC-HR-002",test_heart_rate_validation,tests/test_validation.py,Verified
+REQ-HR-002,Abnormal Heart Rate,"TC-HR-003, TC-HR-004",test_heart_rate_validation,tests/test_validation.py,Verified
+REQ-SPO2-001,SpO2 Range,"TC-SPO2-001, TC-SPO2-002",test_spo2_validation,tests/test_patient_parameters.py,Verified
+REQ-SPO2-002,Abnormal SpO2,"TC-SPO2-003, TC-SPO2-004",test_spo2_validation,tests/test_patient_parameters.py,Verified
+REQ-TEMP-001,Temperature Range,"TC-TEMP-001, TC-TEMP-002",test_temperature_validation,tests/test_patient_parameters.py,Verified
+REQ-TEMP-002,Abnormal Temperature,"TC-TEMP-003, TC-TEMP-004",test_temperature_validation,tests/test_patient_parameters.py,Verified
+REQ-BAT-001,Battery Range,"TC-BAT-001, TC-BAT-002",test_battery_validation,tests/test_patient_parameters.py,Verified
+REQ-BAT-002,Low Battery,TC-BAT-003,test_battery_validation,tests/test_patient_parameters.py,Verified
+REQ-PKT-001,Raw Packet Generation,TC-DEVICE-001,test_parse_normal_packet,tests/test_packet_parser.py,Verified
+REQ-PKT-002,Packet Parsing,TC-PARSER-001,test_parse_normal_packet,tests/test_packet_parser.py,Verified
+REQ-PKT-003,Data Type Conversion,TC-PARSER-001,test_parse_normal_packet,tests/test_packet_parser.py,Verified
 REQ-ALM-001,Abnormal Reading Detection,TC-ALARM-001,test_abnormal_reading_triggers_alarm,tests/test_device_states.py,Verified
-REQ-ALM-002,Alarm State,TC-ALARM-002,test_abnormal_reading_triggers_alarm,tests/test_device_states.py,Verified
-REQ-ALM-003,Alarm Event Persistence,TC-ALARM-003,test_abnormal_reading_creates_alarm_event,tests/test_alarm_events.py,Verified
-REQ-ALM-004,Alarm Logging,TC-ALARM-004,test_alarm_trigger_is_logged,tests/test_logging.py,Verified
+REQ-ALM-002,Alarm State,TC-ALARM-001,test_abnormal_reading_triggers_alarm,tests/test_device_states.py,Verified
+REQ-ALM-003,Alarm Event Persistence,TC-DB-002,test_abnormal_reading_creates_alarm_event,tests/test_alarm_events.py,Verified
+REQ-ALM-004,Alarm Logging,TC-LOG-002,test_alarm_trigger_is_logged,tests/test_logging.py,Verified
 REQ-DB-001,Device Reading Persistence,TC-DB-001,test_device_reading_can_be_stored_and_retrieved,tests/test_database.py,Verified
-REQ-DB-002,Reading Data Integrity,TC-DB-002,test_device_reading_can_be_stored_and_retrieved,tests/test_database.py,Verified
+REQ-DB-002,Reading Data Integrity,TC-DB-001,test_device_reading_can_be_stored_and_retrieved,tests/test_database.py,Verified
 REQ-LOG-001,Device State Logging,TC-LOG-001,test_device_power_on_is_logged,tests/test_logging.py,Verified
 REQ-LOG-002,Reading Logging,TC-LOG-002,test_normal_reading_is_logged,tests/test_logging.py,Verified
-REQ-DEV-001,Device Power On,TC-DEV-001,test_device_power_on,tests/test_device_states.py,Verified
-REQ-DEV-002,Start Monitoring,TC-DEV-002,test_device_start_monitoring,tests/test_device_states.py,Verified
-REQ-DEV-003,Device Power Off,TC-DEV-003,test_device_power_off,tests/test_device_states.py,Verified
+REQ-DEV-001,Device Power On,TC-STATE-001,test_device_power_on,tests/test_device_states.py,Verified
+REQ-DEV-002,Start Monitoring,TC-STATE-002,test_device_start_monitoring,tests/test_device_states.py,Verified
+REQ-DEV-003,Device Power Off,TC-STATE-003,test_device_power_off,tests/test_device_states.py,Verified
